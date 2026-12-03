@@ -4,11 +4,23 @@ import { WEEKDAY_LABELS, formatLongDate, isoWeek } from "@/lib/calendar";
 import styles from "./MonthGrid.module.css";
 
 // Teksten skærmlæseren læser op for en dag, fx
-// "tirsdag 17. november, 2 begivenheder: Tandlæge, Fødselsdag"
-function dayLabel(date, eventsOnDay, sticker) {
+// "tirsdag 17. november, 1 påmindelse, 2 begivenheder: Tandlæge, Fødselsdag"
+function dayLabel(date, eventsOnDay, remindersOnDay, notesOnDay, sticker) {
   let dateText = formatLongDate(date);
   if (sticker) {
     dateText = `${dateText}, sticker: ${sticker}`;
+  }
+
+  // Farven på dagen kan man ikke se med en skærmlæser, så vi siger det også med ord
+  if (remindersOnDay.length === 1) {
+    dateText = `${dateText}, 1 påmindelse`;
+  } else if (remindersOnDay.length > 1) {
+    dateText = `${dateText}, ${remindersOnDay.length} påmindelser`;
+  }
+  if (notesOnDay.length === 1) {
+    dateText = `${dateText}, 1 note`;
+  } else if (notesOnDay.length > 1) {
+    dateText = `${dateText}, ${notesOnDay.length} noter`;
   }
 
   if (eventsOnDay.length === 0) {
@@ -34,8 +46,10 @@ function dayLabel(date, eventsOnDay, sticker) {
 //   weeks       – ugerne fra getMonthGrid() i lib/calendar.js
 //   selectedIso – den valgte dag, fx "2026-11-09"
 //   events      – begivenhederne fra getEvents() for de dage, der vises
+//   reminders   – påmindelserne fra getReminders() for de dage, der vises
+//   notes       – noterne fra getNotes() for de dage, der vises
 //   stickers    – stickerne fra getDayStickers(), fx [{ date: "2026-11-10", sticker: "stjerne" }]
-export default function MonthGrid({ weeks, selectedIso, events, stickers }) {
+export default function MonthGrid({ weeks, selectedIso, events, reminders, notes, stickers }) {
   return (
     <div>
       <div className={styles.weekdays}>
@@ -56,6 +70,8 @@ export default function MonthGrid({ weeks, selectedIso, events, stickers }) {
             {week.map((day) => {
               const isSelected = day.iso === selectedIso;
               const eventsOnDay = events.filter((event) => event.date === day.iso);
+              const remindersOnDay = reminders.filter((reminder) => reminder.date === day.iso);
+              const notesOnDay = notes.filter((note) => note.date === day.iso);
 
               // Stickeren på dagen (null hvis der ikke er nogen)
               let sticker = null;
@@ -66,7 +82,8 @@ export default function MonthGrid({ weeks, selectedIso, events, stickers }) {
               }
 
               // Grå for dage i måneden før/efter, lyserød ramme for den valgte dag,
-              // blå for dage med en begivenhed – ellers hvid
+              // blå for en begivenhed, rosa for en påmindelse, lilla for en note – ellers hvid.
+              // Har dagen flere ting, vinder begivenheden, så påmindelsen og til sidst noten.
               let dayClass = styles.day;
               if (!day.inMonth) {
                 dayClass = `${styles.day} ${styles.outside}`;
@@ -74,6 +91,10 @@ export default function MonthGrid({ weeks, selectedIso, events, stickers }) {
                 dayClass = `${styles.day} ${styles.selected}`;
               } else if (eventsOnDay.length > 0) {
                 dayClass = `${styles.day} ${styles.hasEvent}`;
+              } else if (remindersOnDay.length > 0) {
+                dayClass = `${styles.day} ${styles.hasReminder}`;
+              } else if (notesOnDay.length > 0) {
+                dayClass = `${styles.day} ${styles.hasNote}`;
               }
 
               return (
@@ -81,7 +102,7 @@ export default function MonthGrid({ weeks, selectedIso, events, stickers }) {
                   key={day.iso}
                   href={`/dag?dato=${day.iso}`}
                   className={dayClass}
-                  aria-label={dayLabel(day.date, eventsOnDay, sticker)}
+                  aria-label={dayLabel(day.date, eventsOnDay, remindersOnDay, notesOnDay, sticker)}
                   aria-current={isSelected ? "date" : undefined}
                   data-dato={day.iso}
                 >

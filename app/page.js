@@ -40,7 +40,7 @@ export default async function Home({ searchParams }) {
         <span>{formatMonth(selected)}</span>
       </h1>
 
-      <MonthGrid weeks={grid.weeks} selectedIso={selectedIso} events={events} stickers={stickers} />
+      <MonthGrid weeks={grid.weeks} selectedIso={selectedIso} events={events} reminders={reminders} notes={notes} stickers={stickers} />
 
       <DayDetails date={selected} events={eventsOnDay} notes={notesOnDay} reminders={remindersOnDay} />
 
