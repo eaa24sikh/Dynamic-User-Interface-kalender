@@ -8,6 +8,7 @@ import DayTabs from "@/components/day/DayTabs";
 import CardStack from "@/components/day/CardStack";
 import PlanCard from "@/components/day/PlanCard";
 import DayActions from "@/components/day/DayActions";
+import NoteList from "@/components/day/NoteList";
 import styles from "./page.module.css";
 
 // Teksterne til de tre faner
@@ -160,7 +161,8 @@ function getPlanLabel(plan, plans, isToday) {
 // Dagssiden. Adressen kan være fx /dag?dato=2026-11-09&fane=noter&nr=1
 //   dato – dagen (i dag, hvis den mangler)
 //   fane – planer, noter eller minder (planer, hvis den mangler)
-//   nr   – hvilken plan, note eller hvilket billede der vises på kortet
+//   nr   – hvilken plan, note eller hvilket billede der vises på kortet.
+//          Under "noter" vises en oversigt over noterne, når nr mangler.
 export default async function DayPage({ searchParams }) {
   const params = await searchParams;
 
@@ -243,7 +245,13 @@ export default async function DayPage({ searchParams }) {
     cardContent = <PlanCard plan={item} label={getPlanLabel(item, plans, isToday)} />;
     centered = false;
   } else if (activeTab === "noter") {
-    cardContent = <p className={styles.note}>{item.content}</p>;
+    cardContent = (
+      <div className={styles.note}>
+        <h2 className={styles.noteTitle}>{item.title}</h2>
+        <p className={styles.noteText}>{item.content}</p>
+      </div>
+    );
+    centered = false;
   } else {
     cardContent = (
       <div className={styles.photo}>
