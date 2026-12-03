@@ -69,17 +69,23 @@ export default function MonthGrid({ weeks, selectedIso, events, reminders, notes
 
             {week.map((day) => {
               const isSelected = day.iso === selectedIso;
-              const eventsOnDay = events.filter((event) => event.date === day.iso);
-              const remindersOnDay = reminders.filter((reminder) => reminder.date === day.iso);
-              const notesOnDay = notes.filter((note) => note.date === day.iso);
+              const eventsOnDay = (events ?? []).filter(
+                (event) => event.date === day.iso,
+              );
+              const remindersOnDay = (reminders ?? []).filter(
+                (reminder) => reminder.date === day.iso,
+              );
+              const notesOnDay = (notes ?? []).filter(
+                (note) => note.date === day.iso,
+              );
 
               // Stickeren på dagen (null hvis der ikke er nogen)
               let sticker = null;
-              for (const row of stickers) {
-                if (row.date === day.iso) {
-                  sticker = row.sticker;
-                }
-              }
+             for (const row of stickers ?? []) {
+               if (row.date === day.iso) {
+                 sticker = row.sticker;
+               }
+             }
 
               // Grå for dage i måneden før/efter, lyserød ramme for den valgte dag,
               // blå for en begivenhed, rosa for en påmindelse, lilla for en note – ellers hvid.

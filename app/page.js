@@ -66,39 +66,49 @@ export default async function Home({ searchParams }) {
   const remindersOnDay = reminders.filter(
     (reminder) => reminder.date === selectedIso,
   );
+return (
+  <main className={styles.page}>
+    <TopBar
+      backHref={`/aar?aar=${year}`}
+      backLabel={year}
+      dateIso={selectedIso}
+    />
 
-  return (
-    <main className={styles.page}>
-      <TopBar
-        backHref={`/aar?aar=${year}`}
-        backLabel={year}
-        dateIso={selectedIso}
-      />
+    <MonthCarousel
+      previousIso={months[0].iso}
+      currentIso={selectedIso}
+      nextIso={months[2].iso}
+    >
+      {months.map((month, index) => {
+        const MonthTitle = index === 1 ? "h1" : "h2";
 
-      <MonthCarousel
-        previousIso={months[0].iso}
-        currentIso={selectedIso}
-        nextIso={months[2].iso}
-      >
-        {months.map((month, index) => {
-          const MonthTitle = index === 1 ? "h1" : "h2";
+        return (
+          <section key={month.iso} aria-label={formatMonth(month.date)}>
+            <MonthTitle className={styles.month}>
+              <span>{formatMonth(month.date)}</span>
+            </MonthTitle>
 
-          return (
-            <section key={month.iso} aria-label={formatMonth(month.date)}>
-              <MonthTitle className={styles.month}>
-                <span>{formatMonth(month.date)}</span>
-              </MonthTitle>
+            <MonthGrid
+              weeks={month.grid.weeks}
+              selectedIso={index === 1 ? selectedIso : null}
+              events={events}
+              reminders={reminders}
+              notes={notes}
+              stickers={stickers}
+            />
+          </section>
+        );
+      })}
+    </MonthCarousel>
 
-      <MonthGrid weeks={grid.weeks} selectedIso={selectedIso} events={events} reminders={reminders} notes={notes} stickers={stickers} />
+    <DayDetails
+      date={selected}
+      events={eventsOnDay}
+      notes={notesOnDay}
+      reminders={remindersOnDay}
+    />
 
-      <DayDetails
-        date={selected}
-        events={eventsOnDay}
-        notes={notesOnDay}
-        reminders={remindersOnDay}
-      />
-
-      <StickerTray />
-    </main>
-  );
+    <StickerTray />
+  </main>
+);
 }
