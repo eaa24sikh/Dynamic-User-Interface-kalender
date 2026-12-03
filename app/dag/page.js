@@ -207,20 +207,16 @@ export default async function DayPage({ searchParams }) {
     index = 0;
   }
   const item = items[index];
+  const showNoteList = activeTab === "noter" && params.vis === "liste";
 
-  // Under "noter" ser man først en oversigt. Når man har valgt en note, står nr i adressen.
-  const showNoteList = activeTab === "noter" && params.nr === undefined && notes.length > 0;
-
-  // Knappen "Se flere …" går til det næste element, og fra det sidste tilbage til det første.
-  // Den vises kun, når der er mere end ét. Under "noter" går den i stedet tilbage til oversigten.
+  // "Se flere noter" åbner dagens titelliste; de andre faner går videre til næste element.
   let more = null;
-  if (activeTab === "noter" && notes.length > 0) {
-    // Fra en note kommer man tilbage til oversigten
+  if (activeTab === "noter" && !showNoteList) {
     more = {
-      href: `/dag?dato=${dato}&fane=noter`,
+      href: `/dag?dato=${dato}&fane=noter&vis=liste`,
       label: TABS.noter.more,
     };
-  } else if (items.length > 1) {
+  } else if (!showNoteList && items.length > 1) {
     let nextIndex = index + 1;
     if (nextIndex === items.length) {
       nextIndex = 0;
@@ -235,6 +231,9 @@ export default async function DayPage({ searchParams }) {
   let tabQuery = "";
   if (activeTab !== "planer") {
     tabQuery = `&fane=${activeTab}`;
+    if (showNoteList) {
+      tabQuery = `${tabQuery}&vis=liste`;
+    }
   }
 
   // Det der står på kortet
@@ -294,14 +293,23 @@ export default async function DayPage({ searchParams }) {
         <DayTabs dateIso={dato} activeTab={activeTab} tabs={tabs} />
 
         {showNoteList ? (
-          <NoteList notes={notes} dateIso={dato} />
+          <ul className={styles.noteList}>
+            {notes.map((note) => (
+              <li key={note.id} className={styles.noteListItem}>
+                {note.title || note.content}
+              </li>
+            ))}
+            {notes.length === 0 && <li className={styles.empty}>{TABS.noter.empty}</li>}
+          </ul>
         ) : (
-          <CardStack more={more} centered={centered}>
-            {cardContent}
-          </CardStack>
-        )}
+          <>
+            <CardStack more={more} centered={centered}>
+              {cardContent}
+            </CardStack>
 
-        {actions}
+            {actions}
+          </>
+        )}
       </section>
     </main>
   );

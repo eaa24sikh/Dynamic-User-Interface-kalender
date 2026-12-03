@@ -80,6 +80,27 @@
   color: var(--vaelg-farvetema);
 }
 
+.noteList {
+  display: grid;
+  gap: 12px;
+  width: 296px;
+  margin: 55px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.noteListItem {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: var(--baggrund);
+  color: var(--tekstfarve);
+  font-size: 17px;
+  letter-spacing: 0.34px;
+}
+
 .photo {
   position: relative;
   width: 235px;
