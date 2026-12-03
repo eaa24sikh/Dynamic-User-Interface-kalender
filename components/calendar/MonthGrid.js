@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { WEEKDAY_LABELS, formatLongDate } from "@/lib/calendar";
+import { WEEKDAY_LABELS, formatLongDate, isoWeek } from "@/lib/calendar";
 import styles from "./MonthGrid.module.css";
 
 // Teksten skærmlæseren læser op for en dag, fx
@@ -28,7 +28,8 @@ function dayLabel(date, eventsOnDay, sticker) {
   return `${dateText}, ${countText}: ${titles.join(", ")}`;
 }
 
-// Selve kalenderen på månedssiden: ugedagene øverst og en kasse for hver dag.
+// Selve kalenderen på månedssiden: ugedagene øverst, ugenummeret til venstre
+// for hver uge og en kasse for hver dag.
 //
 //   weeks       – ugerne fra getMonthGrid() i lib/calendar.js
 //   selectedIso – den valgte dag, fx "2026-11-09"
@@ -46,6 +47,12 @@ export default function MonthGrid({ weeks, selectedIso, events, stickers }) {
       <div className={styles.grid}>
         {weeks.map((week) => (
           <div key={week[0].iso} className={styles.week}>
+            {/* Ugenummeret. "Uge" er skjult, men bliver læst op af skærmlæseren. */}
+            <p className={styles.weekNumber}>
+              <span className="skjult">Uge </span>
+              {isoWeek(week[0].date)}
+            </p>
+
             {week.map((day) => {
               const isSelected = day.iso === selectedIso;
               const eventsOnDay = events.filter((event) => event.date === day.iso);
