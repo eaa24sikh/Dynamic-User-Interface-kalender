@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+import { showWeekNumbers } from "@/lib/settings";
 import { getDayStickers, getEvents, getNotes, getReminders } from "@/lib/supabase/server";
 import { formatMonth, getMonthGrid, parseIsoDate, toIsoDate, today } from "@/lib/calendar";
 import TopBar from "@/components/calendar/TopBar";
@@ -27,6 +29,10 @@ export default async function Home({ searchParams }) {
   const reminders = await getReminders(grid.start, grid.end);
   const stickers = await getDayStickers(grid.start, grid.end);
 
+  // Om ugenumrene skal vises (kan slås fra under /indstillinger?fane=generelt)
+  const cookieStore = await cookies();
+  const weekNumbers = showWeekNumbers(cookieStore);
+
   // Kortet under kalenderen viser kun det, der sker på den valgte dag
   const eventsOnDay = events.filter((event) => event.date === selectedIso);
   const notesOnDay = notes.filter((note) => note.date === selectedIso);
@@ -40,7 +46,7 @@ export default async function Home({ searchParams }) {
         <span>{formatMonth(selected)}</span>
       </h1>
 
-      <MonthGrid weeks={grid.weeks} selectedIso={selectedIso} events={events} reminders={reminders} notes={notes} stickers={stickers} />
+      <MonthGrid weeks={grid.weeks} selectedIso={selectedIso} events={events} reminders={reminders} notes={notes} stickers={stickers} weekNumbers={weekNumbers} />
 
       <DayDetails date={selected} events={eventsOnDay} notes={notesOnDay} reminders={remindersOnDay} />
 

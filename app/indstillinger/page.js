@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { BACKGROUND_COOKIE, COLOR_COOKIE, getBackground, getColorScheme, readCookie } from "@/lib/settings";
+import { BACKGROUND_COOKIE, COLOR_COOKIE, getBackground, getColorScheme, readCookie, showWeekNumbers } from "@/lib/settings";
 import ColorSettings from "@/components/indstillinger/ColorSettings";
 import ThemeSettings from "@/components/indstillinger/ThemeSettings";
 import GeneralSettings from "@/components/indstillinger/GeneralSettings";
@@ -35,7 +35,7 @@ export default async function SettingsPage({ searchParams }) {
   } else if (activeTab === "temaer") {
     content = <ThemeSettings activeBackground={background} />;
   } else {
-    content = <GeneralSettings />;
+    content = <GeneralSettings weekNumbers={showWeekNumbers(cookieStore)} />;
   }
 
   return (
