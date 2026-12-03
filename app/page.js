@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+import { showWeekNumbers } from "@/lib/settings";
 import {
   getDayStickers,
   getEvents,
@@ -105,7 +107,19 @@ return (
       })}
     </MonthCarousel>
 
-      <MonthGrid weeks={grid.weeks} selectedIso={selectedIso} events={events} reminders={reminders} notes={notes} stickers={stickers} weekNumbers={weekNumbers} />
+              <MonthGrid
+                weeks={month.grid.weeks}
+                selectedIso={index === 1 ? selectedIso : null}
+                events={events}
+                reminders={reminders}
+                notes={notes}
+                stickers={stickers}
+                weekNumbers={weekNumbers}
+              />
+            </section>
+          );
+        })}
+      </MonthCarousel>
 
     <StickerTray />
   </main>
