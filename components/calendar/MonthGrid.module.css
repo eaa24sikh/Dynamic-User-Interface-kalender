@@ -57,6 +57,16 @@
   color: var(--dage-kasser);
 }
 
+.hasReminder {
+  background: var(--paamindelse);
+  color: var(--dage-kasser);
+}
+
+.hasNote {
+  background: var(--note);
+  color: var(--dage-kasser);
+}
+
 .selected {
   /* Rammen tegnes indenfor, så tallet bliver stående samme sted */
   padding: 6px;
