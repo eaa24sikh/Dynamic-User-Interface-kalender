@@ -89,16 +89,7 @@ export default async function Home({ searchParams }) {
                 <span>{formatMonth(month.date)}</span>
               </MonthTitle>
 
-              <MonthGrid
-                weeks={month.grid.weeks}
-                selectedIso={index === 1 ? selectedIso : null}
-                events={events}
-                stickers={stickers}
-              />
-            </section>
-          );
-        })}
-      </MonthCarousel>
+      <MonthGrid weeks={grid.weeks} selectedIso={selectedIso} events={events} reminders={reminders} notes={notes} stickers={stickers} />
 
       <DayDetails
         date={selected}

@@ -35,7 +35,7 @@ export async function logIn(formData) {
   cookieStore.set(LOGIN_COOKIE, process.env.LOGIN_SESSION, {
     httpOnly: true,
     sameSite: "lax",
-    path: "/",
+    path: "/",  
     maxAge: THIRTY_DAYS,
   });
 

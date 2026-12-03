@@ -8,6 +8,7 @@ import DayTabs from "@/components/day/DayTabs";
 import CardStack from "@/components/day/CardStack";
 import PlanCard from "@/components/day/PlanCard";
 import DayActions from "@/components/day/DayActions";
+import NoteList from "@/components/day/NoteList";
 import styles from "./page.module.css";
 
 // Teksterne til de tre faner
@@ -160,7 +161,8 @@ function getPlanLabel(plan, plans, isToday) {
 // Dagssiden. Adressen kan være fx /dag?dato=2026-11-09&fane=noter&nr=1
 //   dato – dagen (i dag, hvis den mangler)
 //   fane – planer, noter eller minder (planer, hvis den mangler)
-//   nr   – hvilken plan, note eller hvilket billede der vises på kortet
+//   nr   – hvilken plan, note eller hvilket billede der vises på kortet.
+//          Under "noter" vises en oversigt over noterne, når nr mangler.
 export default async function DayPage({ searchParams }) {
   const params = await searchParams;
 
@@ -205,11 +207,16 @@ export default async function DayPage({ searchParams }) {
     index = 0;
   }
   const item = items[index];
+  const showNoteList = activeTab === "noter" && params.vis === "liste";
 
-  // Knappen "Se flere …" går til det næste element, og fra det sidste tilbage til det første.
-  // Den vises kun, når der er mere end ét.
+  // "Se flere noter" åbner dagens titelliste; de andre faner går videre til næste element.
   let more = null;
-  if (items.length > 1) {
+  if (activeTab === "noter" && !showNoteList) {
+    more = {
+      href: `/dag?dato=${dato}&fane=noter&vis=liste`,
+      label: TABS.noter.more,
+    };
+  } else if (!showNoteList && items.length > 1) {
     let nextIndex = index + 1;
     if (nextIndex === items.length) {
       nextIndex = 0;
@@ -224,6 +231,9 @@ export default async function DayPage({ searchParams }) {
   let tabQuery = "";
   if (activeTab !== "planer") {
     tabQuery = `&fane=${activeTab}`;
+    if (showNoteList) {
+      tabQuery = `${tabQuery}&vis=liste`;
+    }
   }
 
   // Det der står på kortet
@@ -235,7 +245,13 @@ export default async function DayPage({ searchParams }) {
     cardContent = <PlanCard plan={item} label={getPlanLabel(item, plans, isToday)} />;
     centered = false;
   } else if (activeTab === "noter") {
-    cardContent = <p className={styles.note}>{item.content}</p>;
+    cardContent = (
+      <div className={styles.note}>
+        <h2 className={styles.noteTitle}>{item.title}</h2>
+        <p className={styles.noteText}>{item.content}</p>
+      </div>
+    );
+    centered = false;
   } else {
     cardContent = (
       <div className={styles.photo}>
@@ -253,7 +269,7 @@ export default async function DayPage({ searchParams }) {
       type = "begivenhed";
     }
     actions = <DayActions type={type} id={item.dbId} date={dato} tab={activeTab} />;
-  } else if (item && activeTab === "noter") {
+  } else if (item && activeTab === "noter" && !showNoteList) {
     actions = <DayActions type="note" id={item.id} date={dato} tab={activeTab} />;
   }
 
@@ -276,11 +292,24 @@ export default async function DayPage({ searchParams }) {
       <section className={styles.sheet}>
         <DayTabs dateIso={dato} activeTab={activeTab} tabs={tabs} />
 
-        <CardStack more={more} centered={centered}>
-          {cardContent}
-        </CardStack>
+        {showNoteList ? (
+          <ul className={styles.noteList}>
+            {notes.map((note) => (
+              <li key={note.id} className={styles.noteListItem}>
+                {note.title || note.content}
+              </li>
+            ))}
+            {notes.length === 0 && <li className={styles.empty}>{TABS.noter.empty}</li>}
+          </ul>
+        ) : (
+          <>
+            <CardStack more={more} centered={centered}>
+              {cardContent}
+            </CardStack>
 
-        {actions}
+            {actions}
+          </>
+        )}
       </section>
     </main>
   );

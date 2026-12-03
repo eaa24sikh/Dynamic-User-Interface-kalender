@@ -1,0 +1,26 @@
+/* Listen med noter under fanerne */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 296px;
+  margin: 55px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Én note: en lilla, afrundet knap med titlen */
+.note {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 15px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--baggrund);
+  color: var(--tekstfarve);
+  font-size: 17px;
+  letter-spacing: 0.34px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
