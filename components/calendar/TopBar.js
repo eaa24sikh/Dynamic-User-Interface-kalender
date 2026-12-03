@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import styles from "./TopBar.module.css";
 
 // Knapperne øverst på siden: tilbage-pil, indstillinger og plus.
@@ -11,6 +11,7 @@ export default function TopBar({ backHref, backLabel, dateIso }) {
   // Uden tekst får knappen et navn til skærmlæsere, fordi man kun ser pilen
   let barClass = styles.topBar;
   let backName = undefined;
+
   if (!backLabel) {
     barClass = `${styles.topBar} ${styles.compact}`;
     backName = "Tilbage";
@@ -19,16 +20,44 @@ export default function TopBar({ backHref, backLabel, dateIso }) {
   return (
     <nav className={barClass}>
       <Link href={backHref} className={styles.back} aria-label={backName}>
-        <Image src="/icons/chevron-back.svg" alt="" width={27} height={27} />
+        <Icon
+          src="/icons/chevron-back.svg"
+          width={27}
+          height={27}
+          color="currentColor"
+          className={styles.topBarIcon}
+        />
+
         {backLabel && <span>{backLabel}</span>}
       </Link>
 
       <div className={styles.actions}>
-        <Link href="/indstillinger" className={styles.iconButton} aria-label="Indstillinger">
-          <Image src="/icons/settings.svg" alt="" width={28} height={28} />
+        <Link
+          href="/indstillinger"
+          className={styles.iconButton}
+          aria-label="Indstillinger"
+        >
+          <Icon
+            src="/icons/settings.svg"
+            width={28}
+            height={28}
+            color="currentColor"
+            className={styles.topBarIcon}
+          />
         </Link>
-        <Link href={`/opret?dato=${dateIso}`} className={styles.iconButton} aria-label="Opret ny">
-          <Image src="/icons/plus.svg" alt="" width={24} height={24} />
+
+        <Link
+          href={`/opret?dato=${dateIso}`}
+          className={styles.iconButton}
+          aria-label="Opret ny"
+        >
+          <Icon
+            src="/icons/plus.svg"
+            width={24}
+            height={24}
+            color="currentColor"
+            className={styles.topBarIcon}
+          />
         </Link>
       </div>
     </nav>
