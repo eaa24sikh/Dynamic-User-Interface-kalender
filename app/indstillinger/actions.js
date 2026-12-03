@@ -4,7 +4,7 @@
 // knapperne på /indstillinger og gemmer valget i en cookie.
 
 import { cookies } from "next/headers";
-import { BACKGROUND_COOKIE, COLOR_COOKIE, getBackground, getColorScheme } from "@/lib/settings";
+import { BACKGROUND_COOKIE, COLOR_COOKIE, WEEK_NUMBERS_COOKIE, getBackground, getColorScheme } from "@/lib/settings";
 
 // Cookien huskes i et år (tallet er i sekunder)
 const ONE_YEAR = 60 * 60 * 24 * 365;
@@ -31,5 +31,18 @@ export async function chooseBackground(formData) {
     cookieStore.set(BACKGROUND_COOKIE, background.id, { maxAge: ONE_YEAR, path: "/" });
   } else {
     cookieStore.delete(BACKGROUND_COOKIE);
+  }
+}
+
+// Slår ugenumrene på månedssiden til eller fra.
+// show er true (vis dem) eller false (skjul dem).
+export async function chooseWeekNumbers(show) {
+  const cookieStore = await cookies();
+
+  if (show) {
+    // Til er standard, så cookien kan bare fjernes
+    cookieStore.delete(WEEK_NUMBERS_COOKIE);
+  } else {
+    cookieStore.set(WEEK_NUMBERS_COOKIE, "fra", { maxAge: ONE_YEAR, path: "/" });
   }
 }
