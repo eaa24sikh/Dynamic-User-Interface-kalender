@@ -49,9 +49,16 @@ function dayLabel(date, eventsOnDay, remindersOnDay, notesOnDay, sticker) {
 //   reminders   – påmindelserne fra getReminders() for de dage, der vises
 //   notes       – noterne fra getNotes() for de dage, der vises
 //   stickers    – stickerne fra getDayStickers(), fx [{ date: "2026-11-10", sticker: "stjerne" }]
-export default function MonthGrid({ weeks, selectedIso, events, reminders, notes, stickers }) {
+//   weekNumbers – true hvis ugenumrene skal vises
+export default function MonthGrid({ weeks, selectedIso, events, reminders, notes, stickers, weekNumbers }) {
+  // Uden ugenumre skal der ikke være plads til dem til venstre
+  let className = "";
+  if (!weekNumbers) {
+    className = styles.noWeekNumbers;
+  }
+
   return (
-    <div>
+    <div className={className}>
       <div className={styles.weekdays}>
         {WEEKDAY_LABELS.map((label) => (
           <p key={label}>{label}</p>
@@ -62,10 +69,12 @@ export default function MonthGrid({ weeks, selectedIso, events, reminders, notes
         {weeks.map((week) => (
           <div key={week[0].iso} className={styles.week}>
             {/* Ugenummeret. "Uge" er skjult, men bliver læst op af skærmlæseren. */}
-            <p className={styles.weekNumber}>
-              <span className="skjult">Uge </span>
-              {isoWeek(week[0].date)}
-            </p>
+            {weekNumbers && (
+              <p className={styles.weekNumber}>
+                <span className="skjult">Uge </span>
+                {isoWeek(week[0].date)}
+              </p>
+            )}
 
             {week.map((day) => {
               const isSelected = day.iso === selectedIso;

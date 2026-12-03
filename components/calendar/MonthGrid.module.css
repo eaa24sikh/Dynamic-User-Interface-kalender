@@ -22,6 +22,15 @@
   gap: 4px;
 }
 
+/* Når ugenumrene er slået fra under indstillinger */
+.noWeekNumbers .weekdays {
+  padding: 0 10px;
+}
+
+.noWeekNumbers .grid {
+  padding: 0 5px;
+}
+
 /* Det lille ugenummer til venstre for ugen */
 .weekNumber {
   width: 11px;

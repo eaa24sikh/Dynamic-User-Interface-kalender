@@ -1,6 +1,7 @@
 import { logOut } from "@/app/login/actions";
 import Icon from "@/components/Icon";
 import Toggle from "@/components/Toggle";
+import WeekNumberToggle from "./WeekNumberToggle";
 import styles from "./GeneralSettings.module.css";
 
 // En lille pil, der peger til højre
@@ -17,12 +18,21 @@ function Chevron() {
 }
 
 // Fanen "Generelt" på /indstillinger.
-// Den viser kun, hvad der kunne være her – intet bliver gemt eller ændrer appen.
-export default function GeneralSettings() {
+// Kun ugenumrene bliver gemt. Resten viser bare, hvad der kunne være her.
+//
+//   weekNumbers – true hvis ugenumrene vises på månedssiden
+export default function GeneralSettings({ weekNumbers }) {
   return (
     <div className={styles.general}>
       <h2 className={styles.sectionTitle}>Kalender</h2>
       <div className={styles.list}>
+        <label className={styles.row}>
+          <span className={styles.label}>
+            <Icon src="/icons/indstillinger/calendar.svg" width={21} height={21} />
+            Vis ugenumre
+          </span>
+          <WeekNumberToggle defaultChecked={weekNumbers} />
+        </label>
         <div className={styles.row}>
           <span className={styles.label}>
             <Icon src="/icons/indstillinger/calendar.svg" width={21} height={21} />

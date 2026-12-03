@@ -60,6 +60,10 @@ export default async function Home({ searchParams }) {
   const reminders = await getReminders(fromDate, toDate);
   const stickers = await getDayStickers(fromDate, toDate);
 
+  // Om ugenumrene skal vises (kan slås fra under /indstillinger?fane=generelt)
+  const cookieStore = await cookies();
+  const weekNumbers = showWeekNumbers(cookieStore);
+
   // Kortet under kalenderen viser kun det, der sker på den valgte dag
   const eventsOnDay = events.filter((event) => event.date === selectedIso);
   const notesOnDay = notes.filter((note) => note.date === selectedIso);
@@ -101,12 +105,7 @@ return (
       })}
     </MonthCarousel>
 
-    <DayDetails
-      date={selected}
-      events={eventsOnDay}
-      notes={notesOnDay}
-      reminders={remindersOnDay}
-    />
+      <MonthGrid weeks={grid.weeks} selectedIso={selectedIso} events={events} reminders={reminders} notes={notes} stickers={stickers} weekNumbers={weekNumbers} />
 
     <StickerTray />
   </main>
