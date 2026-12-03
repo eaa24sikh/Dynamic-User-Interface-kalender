@@ -205,11 +205,16 @@ export default async function DayPage({ searchParams }) {
     index = 0;
   }
   const item = items[index];
+  const showNoteList = activeTab === "noter" && params.vis === "liste";
 
-  // Knappen "Se flere …" går til det næste element, og fra det sidste tilbage til det første.
-  // Den vises kun, når der er mere end ét.
+  // "Se flere noter" åbner dagens titelliste; de andre faner går videre til næste element.
   let more = null;
-  if (items.length > 1) {
+  if (activeTab === "noter" && !showNoteList) {
+    more = {
+      href: `/dag?dato=${dato}&fane=noter&vis=liste`,
+      label: TABS.noter.more,
+    };
+  } else if (!showNoteList && items.length > 1) {
     let nextIndex = index + 1;
     if (nextIndex === items.length) {
       nextIndex = 0;
@@ -224,6 +229,9 @@ export default async function DayPage({ searchParams }) {
   let tabQuery = "";
   if (activeTab !== "planer") {
     tabQuery = `&fane=${activeTab}`;
+    if (showNoteList) {
+      tabQuery = `${tabQuery}&vis=liste`;
+    }
   }
 
   // Det der står på kortet
@@ -253,7 +261,7 @@ export default async function DayPage({ searchParams }) {
       type = "begivenhed";
     }
     actions = <DayActions type={type} id={item.dbId} date={dato} tab={activeTab} />;
-  } else if (item && activeTab === "noter") {
+  } else if (item && activeTab === "noter" && !showNoteList) {
     actions = <DayActions type="note" id={item.id} date={dato} tab={activeTab} />;
   }
 
@@ -276,11 +284,24 @@ export default async function DayPage({ searchParams }) {
       <section className={styles.sheet}>
         <DayTabs dateIso={dato} activeTab={activeTab} tabs={tabs} />
 
-        <CardStack more={more} centered={centered}>
-          {cardContent}
-        </CardStack>
+        {showNoteList ? (
+          <ul className={styles.noteList}>
+            {notes.map((note) => (
+              <li key={note.id} className={styles.noteListItem}>
+                {note.title || note.content}
+              </li>
+            ))}
+            {notes.length === 0 && <li className={styles.empty}>{TABS.noter.empty}</li>}
+          </ul>
+        ) : (
+          <>
+            <CardStack more={more} centered={centered}>
+              {cardContent}
+            </CardStack>
 
-        {actions}
+            {actions}
+          </>
+        )}
       </section>
     </main>
   );
