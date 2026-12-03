@@ -45,3 +45,20 @@
   border-radius: 16px;
   background: var(--dage-kasser);
 }
+
+.topBarIcon {
+  color: var(--tekstfarve);
+}
+
+.back:hover .topBarIcon,
+.back:focus-visible .topBarIcon,
+.iconButton:hover .topBarIcon,
+.iconButton:focus-visible .topBarIcon {
+  color: var(--reminder-tekst);
+}
+
+.back:focus-visible,
+.iconButton:focus-visible {
+  outline: 2px solid var(--reminder-tekst);
+  outline-offset: 2px;
+}
