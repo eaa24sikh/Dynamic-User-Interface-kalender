@@ -52,15 +52,53 @@
   background: var(--hvid-baggrund);
 }
 
-.note,
 .empty {
   padding: 0 26px;
   font-size: 13px;
   letter-spacing: 0.26px;
 }
 
+/* En åben note: titlen og teksten øverst på kortet */
+.note {
+  padding: 49px 26px 30px;
+}
+
+.noteTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.noteText {
+  margin-top: 14px;
+  font-size: 13px;
+  letter-spacing: 0.26px;
+  white-space: pre-wrap;
+}
+
 .empty {
   color: var(--vaelg-farvetema);
+}
+
+.noteList {
+  display: grid;
+  gap: 12px;
+  width: 296px;
+  margin: 55px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.noteListItem {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: var(--baggrund);
+  color: var(--tekstfarve);
+  font-size: 17px;
+  letter-spacing: 0.34px;
 }
 
 .photo {
