@@ -46,3 +46,11 @@
   color: var(--hvid-baggrund);
   font-size: 13px;
 }
+
+/* Den ekstra knap lige under "Se næste minde" */
+.addRow {
+  display: flex;
+  justify-content: center;
+  width: 298px;
+  margin-top: 14px;
+}

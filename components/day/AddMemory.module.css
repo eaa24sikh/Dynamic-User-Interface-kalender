@@ -1,0 +1,115 @@
+/* Dækker hele skærmen. Siden bagved bliver sløret. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+/* Panelet nederst – lige så bredt som siden */
+.panel {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  max-width: 392px;
+  min-height: 261px;
+  padding: 12px 21px calc(30px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  border-radius: 23px 23px 0 0;
+  background: var(--baggrund);
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  color: var(--dagen-tekst-farve);
+  font-family: var(--font-fraunces), serif;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 42px;
+  letter-spacing: -0.75px;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+.title span {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+/* Gul overstregning bag overskriften */
+.title span::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  right: -5px;
+  left: -5px;
+  height: 36px;
+  background: var(--overstreg-overskrift);
+  transform: rotate(-2.07deg);
+}
+
+/* Krydset øverst til højre */
+.close {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  display: flex;
+}
+
+/* De to hvide knapper ved siden af hinanden */
+.options {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 43px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 165px;
+  height: 105px;
+  border-radius: 22px;
+  background: var(--hvid-baggrund);
+  color: var(--maaned-oeverst);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 16px;
+  line-height: 17px;
+  letter-spacing: -0.4px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Fil-feltet er skjult – man trykker på hele knappen i stedet */
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Viser den hvide knap, når man bruger tastaturet */
+.option:focus-within {
+  outline: 2px solid var(--maaned-oeverst);
+  outline-offset: 2px;
+}
+
+.message {
+  margin-top: 16px;
+  color: var(--dagen-tekst-farve);
+  font-size: 15px;
+  text-align: center;
+}

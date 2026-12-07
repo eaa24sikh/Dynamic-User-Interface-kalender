@@ -10,6 +10,12 @@ const nextConfig = {
   images: {
     remotePatterns: supabaseImages,
   },
+  // Billeder fra telefonen er tit større end 1 MB, som er standard-grænsen
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "10mb",
+    },
+  },
 };
 
 export default nextConfig;

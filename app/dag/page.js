@@ -9,6 +9,7 @@ import CardStack from "@/components/day/CardStack";
 import PlanCard from "@/components/day/PlanCard";
 import DayActions from "@/components/day/DayActions";
 import NoteList from "@/components/day/NoteList";
+import AddMemory from "@/components/day/AddMemory";
 import styles from "./page.module.css";
 
 // Teksterne til de tre faner
@@ -51,8 +52,11 @@ async function getPhotos(dateIso) {
       continue;
     }
 
-    // Billedteksten fra databasen, ellers "Minde fra <begivenhed>"
-    let alt = `Minde fra ${image.events.title}`;
+    // Billedteksten fra databasen, ellers "Minde fra <begivenhed>" (eller bare "Minde")
+    let alt = "Minde";
+    if (image.events) {
+      alt = `Minde fra ${image.events.title}`;
+    }
     if (image.alt_text) {
       alt = image.alt_text;
     }
@@ -208,6 +212,8 @@ export default async function DayPage({ searchParams }) {
   }
   const item = items[index];
   const showNoteList = activeTab === "noter" && params.vis === "liste";
+  // /dag?dato=...&fane=minder&vis=tilfoej åbner panelet "Tilføj minde"
+  const showAddMemory = activeTab === "minder" && params.vis === "tilfoej";
 
   // "Se flere noter" åbner dagens titelliste; de andre faner går videre til næste element.
   let more = null;
@@ -224,6 +230,15 @@ export default async function DayPage({ searchParams }) {
     more = {
       href: `/dag?dato=${dato}&fane=${activeTab}&nr=${nextIndex}`,
       label: TABS[activeTab].more,
+    };
+  }
+
+  // Under "Minder" er der også en knap, der åbner panelet "Tilføj minde"
+  let add = null;
+  if (activeTab === "minder") {
+    add = {
+      href: `/dag?dato=${dato}&fane=minder&nr=${index}&vis=tilfoej`,
+      label: "Tilføj minde",
     };
   }
 
@@ -303,7 +318,7 @@ export default async function DayPage({ searchParams }) {
           </ul>
         ) : (
           <>
-            <CardStack more={more} centered={centered}>
+            <CardStack more={more} add={add} centered={centered}>
               {cardContent}
             </CardStack>
 
@@ -311,6 +326,8 @@ export default async function DayPage({ searchParams }) {
           </>
         )}
       </section>
+
+      {showAddMemory && <AddMemory date={dato} closeHref={`/dag?dato=${dato}&fane=minder&nr=${index}`} />}
     </main>
   );
 }
